@@ -57,7 +57,7 @@
 
     <!-- NAVIGATION -->
     <nav class="w-full bg-espresso py-4 px-6 md:px-12 flex justify-between items-center text-white shadow-lg">
-        <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='CoffeeShop.html'">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
             <i data-lucide="coffee" class="text-gold w-8 h-8"></i>
             <span class="brand-font text-2xl font-bold tracking-tight">Bean & Brew</span>
         </div>
@@ -109,7 +109,7 @@
                     </div>
 
                     <div class="pt-6 border-t flex flex-col-reverse md:flex-row justify-between items-center gap-4">
-                        <button type="button" onclick="window.location.href='CoffeeShop.html'"
+                        <button type="button" onclick="window.location.href='index.html'"
                             class="w-full md:w-auto px-6 py-3 text-gray-600 font-bold hover:text-espresso transition-colors">
                             Back to Shop
                         </button>
@@ -130,7 +130,7 @@
         // Check if cart is empty before proceeding
         const cart = JSON.parse(localStorage.getItem('coffee_checkout_cart') || '[]');
         if (cart.length === 0) {
-            window.location.href = 'CoffeeShop.html';
+            window.location.href = 'index.html';
         }
 
         // Handle Submission
