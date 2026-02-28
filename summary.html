@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary | Bean & Brew</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700;900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --espresso: #2C1810;
+            --mocha: #4E342E;
+            --latte: #D7CCC8;
+            --cream: #F5F5F5;
+            --gold: #C6A664;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--espresso);
+        }
+
+        h1,
+        h2,
+        h3,
+        .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-espresso {
+            background-color: var(--espresso);
+        }
+
+        .text-espresso {
+            color: var(--espresso);
+        }
+
+        .text-gold {
+            color: var(--gold);
+        }
+
+        .border-gold {
+            border-color: var(--gold);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- NAVIGATION -->
+    <nav class="w-full bg-espresso py-4 px-6 md:px-12 flex justify-between items-center text-white shadow-lg">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='CoffeeShop.html'">
+            <i data-lucide="coffee" class="text-gold w-8 h-8"></i>
+            <span class="brand-font text-2xl font-bold tracking-tight">Bean & Brew</span>
+        </div>
+        <div class="flex items-center gap-2 text-sm md:text-base font-medium text-gray-300">
+            <span class="cursor-pointer hover:text-white transition-colors"
+                onclick="window.location.href='delivery.html'">1. Delivery</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <span class="text-white font-bold">2. Summary</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <span>3. Payment</span>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow p-6 py-12">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- ORDER DETAILS -->
+            <div class="md:col-span-2 bg-white rounded-2xl shadow-xl p-8 animate-fadeIn">
+                <div class="flex justify-between items-end mb-6 pb-2 border-b">
+                    <h2 class="text-3xl font-bold text-espresso">Order Summary</h2>
+                    <a href="CoffeeShop.html"
+                        class="text-sm font-bold text-gold hover:text-espresso transition-colors">Edit Cart</a>
+                </div>
+
+                <div id="summary-items" class="space-y-6 mb-8">
+                    <!-- Items injected by JS -->
+                </div>
+            </div>
+
+            <!-- DELIVERY INFO & TOTALS -->
+            <div class="space-y-8 animate-fadeIn" style="animation-delay: 0.1s;">
+                <!-- DELIVERY WIDGET -->
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold"></i>
+                            Delivery To
+                        </h3>
+                        <a href="delivery.html"
+                            class="text-sm font-bold text-gray-400 hover:text-espresso transition-colors">Edit</a>
+                    </div>
+                    <div id="delivery-details"
+                        class="text-sm text-gray-600 leading-relaxed bg-gray-50 p-4 rounded-lg border">
+                        <!-- Info injected by JS -->
+                    </div>
+                </div>
+
+                <!-- TOTALS WIDGET -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 border-t-4 border-gold">
+                    <h3 class="text-xl font-bold mb-6">Payment Details</h3>
+
+                    <div class="space-y-3 mb-6 text-sm text-gray-600">
+                        <div class="flex justify-between">
+                            <span>Subtotal</span>
+                            <span id="subtotal-val" class="font-medium text-espresso">$0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Delivery Fee</span>
+                            <span class="font-medium text-espresso">$2.50</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Taxes (Included)</span>
+                            <span class="font-medium text-espresso">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t mb-8">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold">Total</span>
+                            <span id="total-val" class="text-2xl font-bold text-gold">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button onclick="window.location.href='payment.html'"
+                        class="w-full py-4 bg-espresso text-white font-bold rounded-lg hover:bg-mocha transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Proceed to Payment
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="window.location.href='delivery.html'"
+                        class="w-full mt-4 py-3 text-sm text-gray-500 font-bold hover:text-espresso transition-colors">
+                        Back to Delivery
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Check Local Storage
+        const cart = JSON.parse(localStorage.getItem('coffee_checkout_cart') || '[]');
+        const deliveryInfo = JSON.parse(localStorage.getItem('coffee_delivery_info') || 'null');
+
+        if (cart.length === 0) window.location.href = 'CoffeeShop.html';
+        if (!deliveryInfo) window.location.href = 'delivery.html';
+
+        // Render Delivery Info
+        const detailsEl = document.getElementById('delivery-details');
+        detailsEl.innerHTML = `
+            <p class="font-bold text-espresso mb-1">${deliveryInfo.name}</p>
+            <p>${deliveryInfo.address.replace(/\n/g, '<br>')}</p>
+            <p class="mt-2 text-xs text-gray-400">📞 ${deliveryInfo.phone}</p>
+            ${deliveryInfo.notes ? `<p class="mt-2 text-xs italic">Note: ${deliveryInfo.notes}</p>` : ''}
+        `;
+
+        // Render Cart Items
+        const itemsList = document.getElementById('summary-items');
+        let subtotal = 0;
+
+        itemsList.innerHTML = cart.map(item => {
+            const lineTotal = item.price * item.quantity;
+            subtotal += lineTotal;
+            return `
+                <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-lg border">
+                    <img src="${item.image}" class="w-16 h-16 object-cover rounded-md shadow-sm">
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-lg">${item.name}</h4>
+                        <p class="text-sm text-gray-500 uppercase">${item.category}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-espresso">$${lineTotal.toFixed(2)}</p>
+                        <p class="text-sm text-gray-400">Qty: ${item.quantity} x $${parseFloat(item.price).toFixed(2)}</p>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // Calculate Totals
+        const deliveryFee = 2.50;
+        const total = subtotal + deliveryFee;
+
+        document.getElementById('subtotal-val').innerText = `$${subtotal.toFixed(2)}`;
+        document.getElementById('total-val').innerText = `$${total.toFixed(2)}`;
+
+        // Save total for next page
+        localStorage.setItem('coffee_checkout_total', total.toFixed(2));
+    </script>
+</body>
+
+</html>
