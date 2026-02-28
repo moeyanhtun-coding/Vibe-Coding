@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History | Bean & Brew</title>
+    <!-- Tailwind CSS for layout and utility -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for headings, Inter for body -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700;900&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --espresso: #2C1810;
+            --mocha: #4E342E;
+            --latte: #D7CCC8;
+            --cream: #F5F5F5;
+            --gold: #C6A664;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--espresso);
+        }
+
+        h1,
+        h2,
+        h3,
+        .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-espresso {
+            background-color: var(--espresso);
+        }
+
+        .text-espresso {
+            color: var(--espresso);
+        }
+
+        .text-gold {
+            color: var(--gold);
+        }
+
+        .border-gold {
+            border-color: var(--gold);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--latte);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--mocha);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- NAVIGATION -->
+    <nav
+        class="w-full bg-espresso py-4 px-6 md:px-12 flex justify-between items-center text-white shadow-lg sticky top-0 z-50">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='CoffeeShop.html'">
+            <i data-lucide="coffee" class="text-gold w-8 h-8"></i>
+            <span class="brand-font text-2xl font-bold tracking-tight">Bean & Brew</span>
+        </div>
+        <div class="hidden md:flex gap-8 items-center font-medium">
+            <a href="CoffeeShop.html#home" class="hover:text-gold transition-colors">Home</a>
+            <a href="CoffeeShop.html#menu" class="hover:text-gold transition-colors">Menu</a>
+            <a href="orders.html" class="text-gold font-bold border-b-2 border-gold pb-1">History</a>
+        </div>
+        <button onclick="window.location.href='CoffeeShop.html'" class="md:hidden p-2 rounded hover:bg-mocha">
+            <i data-lucide="home"></i>
+        </button>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow p-6 py-12 max-w-6xl mx-auto w-full flex flex-col gap-8">
+
+        <div class="flex flex-col md:flex-row justify-between items-end gap-4 border-b border-gray-200 pb-6">
+            <div>
+                <h1 class="text-4xl font-bold mb-2">Order History</h1>
+                <p class="text-gray-500">Track and view your past orders</p>
+            </div>
+            <button onclick="clearHistory()"
+                class="text-red-500 font-bold text-sm flex items-center gap-2 hover:bg-red-50 px-4 py-2 rounded transition-colors">
+                <i data-lucide="trash-2" class="w-4 h-4"></i> Clear History
+            </button>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="bg-white rounded-xl shadow-md p-6 animate-fadeIn">
+            <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                <i data-lucide="filter" class="w-5 h-5 text-gold"></i> Filters
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Customer Name Autocomplete -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Customer
+                        Name</label>
+                    <div class="relative">
+                        <input list="customer-names" id="filter-name" placeholder="Search by name..."
+                            class="w-full p-3 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold outline-none transition-all bg-gray-50">
+                        <i data-lucide="search" class="absolute left-3 top-3.5 w-4 h-4 text-gray-400"></i>
+                        <datalist id="customer-names">
+                            <!-- Options injected by JS -->
+                        </datalist>
+                    </div>
+                </div>
+
+                <!-- From Date -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">From
+                        Date</label>
+                    <input type="date" id="filter-from-date"
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold outline-none transition-all bg-gray-50">
+                </div>
+
+                <!-- To Date -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">To Date</label>
+                    <input type="date" id="filter-to-date"
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold outline-none transition-all bg-gray-50">
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-4">
+                <button onclick="resetFilters()"
+                    class="px-6 py-2 text-gray-500 font-bold hover:text-espresso transition-colors">Reset</button>
+                <button onclick="applyFilters()"
+                    class="px-6 py-2 bg-espresso text-white font-bold rounded-lg hover:bg-mocha transition-all flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4"></i> Apply Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTS TABLE / LIST -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden animate-fadeIn" style="animation-delay: 0.1s;">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[800px]">
+                    <thead>
+                        <tr class="bg-gray-50 text-xs text-gray-500 uppercase tracking-wider border-b">
+                            <th class="p-6 font-bold">Order ID</th>
+                            <th class="p-6 font-bold">Date & Time</th>
+                            <th class="p-6 font-bold">Customer Name</th>
+                            <th class="p-6 font-bold">Payment</th>
+                            <th class="p-6 font-bold">Total</th>
+                            <th class="p-6 font-bold">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-tbody" class="divide-y divide-gray-100">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden p-12 flex flex-col items-center justify-center text-gray-400 gap-4">
+                <i data-lucide="inbox" class="w-16 h-16 opacity-50"></i>
+                <p class="text-lg">No orders found matching your criteria.</p>
+                <button onclick="resetFilters()" class="text-gold font-bold hover:text-espresso">Clear Filters</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Load Orders from LocalStorage
+        let allOrders = JSON.parse(localStorage.getItem('coffee_orders') || '[]');
+
+        // Setup initial UI
+        document.addEventListener('DOMContentLoaded', () => {
+            populateAutocomplete();
+            renderOrders(allOrders);
+
+            // Add live filtering on name input
+            document.getElementById('filter-name').addEventListener('input', applyFilters);
+        });
+
+        function populateAutocomplete() {
+            const datalist = document.getElementById('customer-names');
+
+            // Extract unique customer names
+            const names = [...new Set(allOrders.map(o => o.customerName))].filter(Boolean);
+
+            datalist.innerHTML = names.map(name => `<option value="${name}">`).join('');
+        }
+
+        function renderOrders(ordersToRender) {
+            const tbody = document.getElementById('orders-tbody');
+            const emptyState = document.getElementById('empty-state');
+            const tableParent = tbody.parentElement;
+
+            if (ordersToRender.length === 0) {
+                tableParent.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                tableParent.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+
+                // Sort by date descending (newest first)
+                ordersToRender.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                tbody.innerHTML = ordersToRender.map(order => {
+                    const dateObj = new Date(order.timestamp);
+                    const dateStr = dateObj.toLocaleDateString();
+                    const timeStr = dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                    const methodBadge = order.method === 'online'
+                        ? `<span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full flex items-center gap-1 w-max"><i data-lucide="credit-card" class="w-3 h-3"></i> Card</span>`
+                        : `<span class="px-3 py-1 bg-green-50 text-green-700 text-xs font-bold rounded-full flex items-center gap-1 w-max"><i data-lucide="banknote" class="w-3 h-3"></i> COD</span>`;
+
+                    return `
+                        <tr class="hover:bg-gray-50 transition-colors group">
+                            <td class="p-6 font-mono font-bold text-espresso">${order.id}</td>
+                            <td class="p-6 text-gray-500">
+                                <div class="font-medium">${dateStr}</div>
+                                <div class="text-xs text-gray-400">${timeStr}</div>
+                            </td>
+                            <td class="p-6 font-bold">${order.customerName}</td>
+                            <td class="p-6">${methodBadge}</td>
+                            <td class="p-6 font-bold text-gold">$${order.total}</td>
+                            <td class="p-6">
+                                <span class="px-3 py-1 bg-gray-100/50 border border-gray-200 text-espresso text-xs font-bold rounded-full flex items-center gap-1 w-max group-hover:bg-white transition-colors">
+                                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                    ${order.status || 'Completed'}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                // Re-init icons for the newly injected HTML
+                lucide.createIcons();
+            }
+        }
+
+        function applyFilters() {
+            const nameSearch = document.getElementById('filter-name').value.toLowerCase().trim();
+            const fromDateVal = document.getElementById('filter-from-date').value;
+            const toDateVal = document.getElementById('filter-to-date').value;
+
+            let filtered = allOrders;
+
+            // Filter by Name
+            if (nameSearch) {
+                // Allows partial matching for better UX
+                filtered = filtered.filter(o =>
+                    o.customerName && o.customerName.toLowerCase().includes(nameSearch)
+                );
+            }
+
+            // Filter by From Date (inclusive)
+            if (fromDateVal) {
+                const searchFrom = new Date(fromDateVal);
+                searchFrom.setHours(0, 0, 0, 0);
+                filtered = filtered.filter(o => {
+                    const orderDate = new Date(o.timestamp);
+                    orderDate.setHours(0, 0, 0, 0);
+                    return orderDate >= searchFrom;
+                });
+            }
+
+            // Filter by To Date (inclusive)
+            if (toDateVal) {
+                const searchTo = new Date(toDateVal);
+                searchTo.setHours(0, 0, 0, 0);
+                filtered = filtered.filter(o => {
+                    const orderDate = new Date(o.timestamp);
+                    orderDate.setHours(0, 0, 0, 0);
+                    return orderDate <= searchTo;
+                });
+            }
+
+            renderOrders(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-name').value = '';
+            document.getElementById('filter-from-date').value = '';
+            document.getElementById('filter-to-date').value = '';
+            renderOrders(allOrders);
+        }
+
+        function clearHistory() {
+            if (confirm("Are you sure you want to delete all order history? This cannot be undone.")) {
+                localStorage.removeItem('coffee_orders');
+                allOrders = [];
+                populateAutocomplete();
+                renderOrders(allOrders);
+            }
+        }
+
+    </script>
+</body>
+
+</html>
