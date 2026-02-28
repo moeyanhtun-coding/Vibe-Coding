@@ -390,16 +390,26 @@
     <script>
         // INITIAL DATA
         const defaultProducts = [
-            { id: 1, name: "Signature Espresso", price: 3.50, category: "hot", desc: "A rich, full-bodied shot with a perfect golden crema.", image: "https://images.unsplash.com/photo-1510707513151-471d1091efc6?auto=format&fit=crop&q=80&w=400" },
             { id: 2, name: "Iced Caramel Macchiato", price: 5.25, category: "cold", desc: "Sweet vanilla, chilled milk, and bold espresso over ice.", image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=80&w=400" },
             { id: 3, name: "Vanilla Bean Latte", price: 4.75, category: "hot", desc: "Smooth steamed milk with premium Madagascar vanilla.", image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&q=80&w=400" },
             { id: 4, name: "Cold Brew Reserve", price: 4.95, category: "cold", desc: "Slow-steeped for 18 hours for maximum smoothness.", image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&q=80&w=400" },
             { id: 5, name: "Mocha Frappé", price: 5.50, category: "special", desc: "Blended ice with dark chocolate and whipped cream.", image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400" },
-            { id: 6, name: "Matcha Zen Latte", price: 5.00, category: "special", desc: "Pure ceremonial grade matcha whisked to perfection.", image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&q=80&w=400" }
+            { id: 6, name: "Matcha Zen Latte", price: 5.00, category: "special", desc: "Pure ceremonial grade matcha whisked to perfection.", image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&q=80&w=400" },
+
+            // New Coffee Items
+            { id: 7, name: "Hazelnut Cappuccino", price: 4.85, category: "hot", desc: "Classic cappuccino infused with roasted hazelnut syrup.", image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=400" },
+            { id: 9, name: "Irish Cream Latte", price: 5.10, category: "hot", desc: "Creamy latte with smooth Irish cream flavor.", image: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=400" },
+            { id: 10, name: "Affogato Delight", price: 5.75, category: "special", desc: "Hot espresso poured over creamy vanilla ice cream.", image: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=400" },
+            { id: 11, name: "Coconut Iced Latte", price: 5.20, category: "cold", desc: "Chilled espresso with coconut milk and light sweetness.", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=400" },
         ];
 
         // STATE MANAGEMENT
-        let products = JSON.parse(localStorage.getItem('coffee_products')) || defaultProducts;
+        let storedProducts = JSON.parse(localStorage.getItem('coffee_products'));
+        let products = storedProducts && storedProducts.length >= defaultProducts.length
+            ? storedProducts
+            : defaultProducts;
+
+        localStorage.setItem('coffee_products', JSON.stringify(products));
         let cart = [];
         let currentFilter = 'all';
 
