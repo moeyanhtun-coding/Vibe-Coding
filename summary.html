@@ -54,7 +54,7 @@
 
     <!-- NAVIGATION -->
     <nav class="w-full bg-espresso py-4 px-6 md:px-12 flex justify-between items-center text-white shadow-lg">
-        <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='CoffeeShop.html'">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
             <i data-lucide="coffee" class="text-gold w-8 h-8"></i>
             <span class="brand-font text-2xl font-bold tracking-tight">Bean & Brew</span>
         </div>
@@ -76,8 +76,8 @@
             <div class="md:col-span-2 bg-white rounded-2xl shadow-xl p-8 animate-fadeIn">
                 <div class="flex justify-between items-end mb-6 pb-2 border-b">
                     <h2 class="text-3xl font-bold text-espresso">Order Summary</h2>
-                    <a href="CoffeeShop.html"
-                        class="text-sm font-bold text-gold hover:text-espresso transition-colors">Edit Cart</a>
+                    <a href="index.html" class="text-sm font-bold text-gold hover:text-espresso transition-colors">Edit
+                        Cart</a>
                 </div>
 
                 <div id="summary-items" class="space-y-6 mb-8">
@@ -151,7 +151,7 @@
         const cart = JSON.parse(localStorage.getItem('coffee_checkout_cart') || '[]');
         const deliveryInfo = JSON.parse(localStorage.getItem('coffee_delivery_info') || 'null');
 
-        if (cart.length === 0) window.location.href = 'CoffeeShop.html';
+        if (cart.length === 0) window.location.href = 'index.html';
         if (!deliveryInfo) window.location.href = 'delivery.html';
 
         // Render Delivery Info
