@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Details | Bean & Brew</title>
+    <!-- Tailwind CSS for layout and utility -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for headings, Inter for body -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700;900&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --espresso: #2C1810;
+            --mocha: #4E342E;
+            --latte: #D7CCC8;
+            --cream: #F5F5F5;
+            --gold: #C6A664;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--espresso);
+        }
+
+        h1,
+        h2,
+        h3,
+        .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-espresso {
+            background-color: var(--espresso);
+        }
+
+        .text-espresso {
+            color: var(--espresso);
+        }
+
+        .text-gold {
+            color: var(--gold);
+        }
+
+        .border-gold {
+            border-color: var(--gold);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- NAVIGATION -->
+    <nav class="w-full bg-espresso py-4 px-6 md:px-12 flex justify-between items-center text-white shadow-lg">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='CoffeeShop.html'">
+            <i data-lucide="coffee" class="text-gold w-8 h-8"></i>
+            <span class="brand-font text-2xl font-bold tracking-tight">Bean & Brew</span>
+        </div>
+        <div class="flex items-center gap-2 text-sm md:text-base font-medium text-gray-300">
+            <span class="text-white font-bold">1. Delivery</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <span>2. Summary</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <span>3. Payment</span>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow flex items-center justify-center p-6">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden animate-fadeIn">
+            <div class="p-8 md:p-12">
+                <h2 class="text-3xl font-bold mb-2">Delivery Details</h2>
+                <p class="text-gray-500 mb-8">Please enter your delivery information below.</p>
+
+                <form id="delivery-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Full
+                                Name</label>
+                            <input type="text" id="d-name" required placeholder="John Doe"
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Phone
+                                Number</label>
+                            <input type="tel" id="d-phone" required placeholder="(555) 123-4567"
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Delivery
+                            Address</label>
+                        <textarea id="d-address" required rows="3"
+                            placeholder="123 Coffee Lane, Suite 100&#10;City, State, ZIP"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-all"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Delivery Notes
+                            (Optional)</label>
+                        <textarea id="d-notes" rows="2" placeholder="e.g., Leave at front door"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-all"></textarea>
+                    </div>
+
+                    <div class="pt-6 border-t flex flex-col-reverse md:flex-row justify-between items-center gap-4">
+                        <button type="button" onclick="window.location.href='CoffeeShop.html'"
+                            class="w-full md:w-auto px-6 py-3 text-gray-600 font-bold hover:text-espresso transition-colors">
+                            Back to Shop
+                        </button>
+                        <button type="submit"
+                            class="w-full md:w-auto px-8 py-3 bg-espresso text-white font-bold rounded-lg hover:bg-mocha transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            Continue to Summary
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Check if cart is empty before proceeding
+        const cart = JSON.parse(localStorage.getItem('coffee_checkout_cart') || '[]');
+        if (cart.length === 0) {
+            window.location.href = 'CoffeeShop.html';
+        }
+
+        // Handle Submission
+        document.getElementById('delivery-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const deliveryInfo = {
+                name: document.getElementById('d-name').value,
+                phone: document.getElementById('d-phone').value,
+                address: document.getElementById('d-address').value,
+                notes: document.getElementById('d-notes').value
+            };
+
+            localStorage.setItem('coffee_delivery_info', JSON.stringify(deliveryInfo));
+            window.location.href = 'summary.html';
+        });
+
+        // Pre-fill form if data already exists in localStorage (makes going back/forward smoother)
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedInfo = JSON.parse(localStorage.getItem('coffee_delivery_info'));
+            if (savedInfo) {
+                if (savedInfo.name) document.getElementById('d-name').value = savedInfo.name;
+                if (savedInfo.phone) document.getElementById('d-phone').value = savedInfo.phone;
+                if (savedInfo.address) document.getElementById('d-address').value = savedInfo.address;
+                if (savedInfo.notes) document.getElementById('d-notes').value = savedInfo.notes;
+            }
+        });
+    </script>
+</body>
+
+</html>
